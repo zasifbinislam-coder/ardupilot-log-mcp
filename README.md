@@ -70,7 +70,7 @@ npm run make-sample      # writes synthetic logs to samples/
 
 ## Honest limitations
 
-- **Tested on synthetic logs only** (see `test/fixtures.ts`) plus unit tests for the parser and path rules. It has not been validated against a large set of real flight logs. Please try it on your own logs and open an issue if a result looks wrong.
+- **Automated tests use synthetic logs** (see `test/fixtures.ts`), plus unit tests for the parser and path rules. I have also run the server on logs from my own drones, but it has not been systematically validated against a large set of real flight logs. Please try it on your own logs and open an issue if a result looks wrong.
 - Vibration limits (30 / 60 m/s/s) come from the ArduPilot documentation. Other thresholds (motor imbalance, saturation, battery sag, attitude RMS) are **rules of thumb**, not official limits, and can misfire on unusual airframes.
 - Only the message types listed above are analyzed. ERR subsystem/error codes are returned raw, not decoded.
 - Message and mode names are best-effort and tuned for ArduCopter. Plane/Rover/Sub logs parse, but some checks may say `no_data`.
